@@ -1,0 +1,40 @@
+{
+  "name": "@app-alba/report-excel",
+  "version": "0.1.0",
+  "description": "Standalone Excel workbook rendering for typed APP-ALBA report tables.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@app-alba/reporting": "0.1.0",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

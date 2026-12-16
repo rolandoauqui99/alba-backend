@@ -1,0 +1,40 @@
+{
+  "name": "@app-alba/analysis-core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "cdt2d": "1.0.0",
+    "polygon-clipping": "^0.15.7",
+    "@app-alba/layers": "0.1.0",
+    "@rolandoauqui99/geometry-ts": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/clipper-lib": "^6.4.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

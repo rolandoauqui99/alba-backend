@@ -1,0 +1,55 @@
+{
+  "name": "@app-alba/backend",
+  "version": "0.1.0",
+  "description": "Funcionalidades de cálculo de ALBA sin interfaz gráfica: modelo, análisis, verificación E.070, diseño y reportes.",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma",
+  "workspaces": [
+    "packages/colors",
+    "packages/layers",
+    "packages/engineering-units",
+    "packages/peru-rne",
+    "packages/analysis-core",
+    "packages/structural-core",
+    "packages/building-analysis",
+    "packages/reporting",
+    "packages/report-word",
+    "packages/report-excel",
+    "packages/calculation-report",
+    "packages/autocad-client",
+    "packages/csi-engine",
+    "packages/opensees-engine",
+    "packages/robot-engine",
+    "packages/structural-analysis",
+    "packages/masonry-design",
+    "packages/masonry-design-integration",
+    "packages/cad-detailing",
+    "packages/verification"
+  ],
+  "scripts": {
+    "modules:list": "node scripts/modules.mjs list",
+    "modules:build": "node scripts/modules.mjs build",
+    "modules:audit": "node scripts/modules.mjs audit",
+    "modules:pack": "node scripts/modules.mjs pack",
+    "modules:verify": "node scripts/modules.mjs verify"
+  },
+  "dependencies": {
+    "@rolandoauqui99/geometry-ts": "file:vendor/rolandoauqui99-geometry-ts-1.0.0.tgz",
+    "@rolandoauqui99/robot-ts": "file:vendor/rolandoauqui99-robot-ts-1.0.0.tgz",
+    "cad-ts": "file:vendor/cad-ts-0.3.2.tgz",
+    "csi-ts": "file:vendor/csi-ts-0.3.0-rc.1.tgz",
+    "opensees-ts": "file:vendor/opensees-ts-0.5.0.tgz"
+  },
+  "optionalDependencies": {
+    "opensees-ts-native-linux-x64": "file:vendor/opensees-ts-native-linux-x64-0.5.0.tgz",
+    "opensees-ts-native-win32-x64": "file:vendor/opensees-ts-native-win32-x64-0.5.0.tgz"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

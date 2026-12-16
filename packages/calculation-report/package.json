@@ -1,0 +1,37 @@
+{
+  "name": "@app-alba/calculation-report",
+  "version": "0.1.0",
+  "description": "Structural calculation reports as data for a static Typst template: blocks, page, provisions, procedures as mathematics, and figures as SVG.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "template",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@app-alba/peru-rne": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "@types/node": "^24.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@app-alba/peru-rne",
+  "version": "0.1.0",
+  "description": "Versioned and auditable implementation of Peru's RNE structural standards.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./masonry-verification-math": {
+      "types": "./dist/e070/edition-2006/MinimumRequirementsMath.d.ts",
+      "import": "./dist/e070/edition-2006/MinimumRequirementsMath.js"
+    },
+    "./numeric/*": {
+      "types": "./dist/numeric/*.d.ts",
+      "import": "./dist/numeric/*.js"
+    },
+    "./masonry-shear-math": {
+      "types": "./dist/e070/edition-2006/ShearMath.d.ts",
+      "import": "./dist/e070/edition-2006/ShearMath.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "API_COVERAGE.md",
+    "E030_API_COVERAGE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@app-alba/engineering-units": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

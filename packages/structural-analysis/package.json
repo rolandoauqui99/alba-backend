@@ -1,0 +1,68 @@
+{
+  "name": "@app-alba/structural-analysis",
+  "version": "0.1.0",
+  "description": "Structural workflows for masonry wide-column models and reinforced-concrete elastic frames.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./project": {
+      "types": "./dist/project.d.ts",
+      "import": "./dist/project.js"
+    },
+    "./concrete": {
+      "types": "./dist/concrete/index.d.ts",
+      "import": "./dist/concrete/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples/concrete",
+    "docs/concrete-frames.md",
+    "tsconfig.concrete.json",
+    "tsconfig.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs tests/integration/*.test.mjs",
+    "test:integration": "npm run build && node --test tests/integration/*.test.mjs",
+    "concrete:run": "node examples/concrete/ejecutar-concreto.ts",
+    "typecheck:concrete": "tsc -p tsconfig.concrete.json",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@app-alba/autocad-client": "0.1.0",
+    "@app-alba/colors": "0.1.0",
+    "@app-alba/engineering-units": "0.1.0",
+    "csi-ts": "0.3.0-rc.1",
+    "@app-alba/analysis-core": "0.1.0",
+    "@app-alba/reporting": "0.1.0",
+    "@app-alba/structural-core": "0.1.0",
+    "@app-alba/csi-engine": "0.1.0",
+    "@app-alba/opensees-engine": "0.1.0",
+    "@app-alba/report-word": "0.1.0",
+    "@app-alba/report-excel": "0.1.0",
+    "@app-alba/layers": "0.1.0",
+    "@app-alba/building-analysis": "0.1.0",
+    "@app-alba/peru-rne": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "exceljs": "^4.4.0",
+    "typescript": "^6.0.2",
+    "opensees-ts": "0.5.0",
+    "@app-alba/robot-engine": "0.1.0",
+    "@rolandoauqui99/robot-ts": "1.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

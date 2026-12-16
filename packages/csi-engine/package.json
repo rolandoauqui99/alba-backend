@@ -1,0 +1,42 @@
+{
+  "name": "@app-alba/csi-engine",
+  "version": "0.1.0",
+  "description": "ETABS and SAP2000 adapters for the shared APP-ALBA structural model.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@app-alba/reporting": "0.1.0",
+    "@app-alba/structural-core": "0.1.0",
+    "@app-alba/colors": "0.1.0",
+    "csi-ts": "0.3.0-rc.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

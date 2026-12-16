@@ -1,0 +1,44 @@
+{
+  "name": "@app-alba/cad-detailing",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CAD-neutral structural reinforcement detailing with masonry and cad-ts adapters.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./masonry": {
+      "types": "./dist/masonry.d.ts",
+      "import": "./dist/masonry.js"
+    },
+    "./cad-ts": {
+      "types": "./dist/cad-ts.d.ts",
+      "import": "./dist/cad-ts.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@app-alba/masonry-design-integration": "0.1.0",
+    "@app-alba/engineering-units": "0.1.0",
+    "cad-ts": "0.3.2",
+    "@rolandoauqui99/masonry-design": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "@types/node": "^24.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

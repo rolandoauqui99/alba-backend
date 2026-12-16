@@ -1,0 +1,49 @@
+{
+  "name": "@app-alba/building-analysis",
+  "version": "0.1.0",
+  "description": "Application workflows that combine AutoCAD geometry with Peru RNE checks.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./result-version": {
+      "types": "./dist/resultVersion.d.ts",
+      "import": "./dist/resultVersion.js"
+    },
+    "./slab-reference": {
+      "types": "./dist/SlabReferencePolicy.d.ts",
+      "import": "./dist/SlabReferencePolicy.js"
+    },
+    "./irregularity": {
+      "types": "./dist/irregularity/index.d.ts",
+      "import": "./dist/irregularity/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@app-alba/peru-rne": "0.1.0",
+    "@app-alba/analysis-core": "0.1.0",
+    "@app-alba/layers": "0.1.0",
+    "@app-alba/structural-core": "0.1.0",
+    "@app-alba/engineering-units": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

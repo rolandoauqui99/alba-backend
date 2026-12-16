@@ -1,0 +1,83 @@
+{
+  "name": "@app-alba/autocad-client",
+  "version": "0.1.0",
+  "description": "General AutoCAD API with opt-in engineering adapters.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./ui": {
+      "types": "./dist/ui.d.ts",
+      "import": "./dist/ui.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./analysis": {
+      "types": "./dist/analysis.d.ts",
+      "import": "./dist/analysis.js"
+    },
+    "./legacy": {
+      "types": "./dist/legacy.d.ts",
+      "import": "./dist/legacy.js"
+    },
+    "./reports": {
+      "types": "./dist/reports.d.ts",
+      "import": "./dist/reports.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples/desde-cad.ts",
+    "examples/ui-dialog.ts",
+    "examples/ui-palette.ts",
+    "examples/ui-ribbon.ts",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example:center-of-mass": "npm run build && node examples/workflows/centro-masa-planta.ts",
+    "example:building-center-of-mass": "npm run build && node examples/workflows/centro-masa-edificio.ts",
+    "capture:tributary-fixture": "npm run build && node scripts/capture-tributary-fixture.mjs",
+    "compare:tributary-fixture": "npm run build && node scripts/compare-tributary-fixture.mjs",
+    "typecheck:examples": "tsc -p tsconfig.examples.json",
+    "pruebas": "npx tsx ./pruebas/app.ts",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cad-ts": "0.3.2",
+    "@app-alba/colors": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2",
+    "@app-alba/analysis-core": "0.1.0",
+    "@app-alba/reporting": "0.1.0",
+    "@rolandoauqui99/geometry-ts": "1.0.0"
+  },
+  "peerDependencies": {
+    "@app-alba/analysis-core": "0.1.0",
+    "@app-alba/reporting": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@app-alba/analysis-core": {
+      "optional": true
+    },
+    "@app-alba/reporting": {
+      "optional": true
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

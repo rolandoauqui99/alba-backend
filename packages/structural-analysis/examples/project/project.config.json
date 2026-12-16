@@ -1,0 +1,400 @@
+{
+  "files": {
+    "excelFilePath": "C:\\Proyectos\\PROYECTO\\EXCEL\\resultados.xlsx",
+    "outputDirectory": "C:\\Proyectos\\PROYECTO",
+    "intermediateDirectory": "C:\\Proyectos\\PROYECTO\\CSV",
+    "etabsReportsDirectory": "C:\\Proyectos\\PROYECTO\\ETABS\\RESULTS",
+    "sap2000ModelPath": "C:/Proyectos/OUT/SAP2000/ALBA.sdb",
+    "sap2000GridFilePath": "C:/Proyectos/OUT/CSV/ALBA-grillas-sap2000.s2k",
+    "sap2000ReportsDirectory": "C:/Proyectos/OUT/SAP2000/ALBA-reportes-sap2000"
+  },
+  "execution": {
+    "id": "PROYECTO-ALBAÑILERIA",
+    "reportFormat": "xlsx",
+    "reportUnits": {
+      "force": "tf",
+      "length": "m"
+    },
+    "engines": {
+      "etabs": true,
+      "sap2000": false,
+      "openSees": false
+    },
+    "preparation": {
+      "sections": true,
+      "tributary": false,
+      "metering": false
+    },
+    "mode": "model"
+  },
+  "geometry": {
+    "drawingLengthUnit": "m",
+    "layers": {
+      "wallsX": {
+        "name": "MURO X"
+      },
+      "wallsY": {
+        "name": "MURO Y"
+      },
+      "lintels": {
+        "name": "DINTEL"
+      },
+      "columns": {
+        "name": "COL-PREV"
+      },
+      "slabs": {
+        "name": "LOSITA"
+      }
+    },
+    "planBounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 10000,
+      "maxY": 10000
+    },
+    "levels": [
+      {
+        "id": "Nivel 1",
+        "wallHeight": 2.4
+      },
+      {
+        "id": "Nivel 2",
+        "wallHeight": 2.4
+      },
+      {
+        "id": "Nivel 3",
+        "wallHeight": 2.4
+      }
+    ],
+    "baseElevation": 0,
+    "slab": {
+      "type": "unidirectional",
+      "selfWeightPerArea": 0,
+      "spanDirection": "x",
+      "thickness": 0.2
+    },
+    "plasterThickness": 0.01,
+    "lintel": {
+      "depth": 0.3
+    },
+    "solera": {
+      "stiffnessFactor": 10000
+    },
+    "placement": {
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    "contactTolerance": 0.02,
+    "closureTolerance": 0.25
+  },
+  "materials": {
+    "masonry": {
+      "elasticModulus": 3187161.25,
+      "shearModulus": 1327983.8541666667,
+      "poissonRatio": 0.2,
+      "weightPerVolume": 17.651970000000002
+    },
+    "concrete": {
+      "compressiveStrength": 17161.6375,
+      "elasticModulus": 19459467.821003944,
+      "shearModulus": 7783787.1284015775,
+      "poissonRatio": 0.25,
+      "weightPerVolume": 23.53596
+    },
+    "specificWeights": {
+      "masonry": 17.651970000000002,
+      "concrete": 23.53596,
+      "plaster": 19.6133
+    }
+  },
+  "metering": {
+    "liveLoadPerArea": 1.96133,
+    "seismicLiveLoadFactor": 0.25,
+    "roof": {
+      "liveLoadPerArea": 0.980665,
+      "seismicLiveLoadFactor": 0.25,
+      "parapets": []
+    },
+    "axial": {
+      "enabled": true,
+      "fm": 6374.3225,
+      "roofAreaWeights": []
+    },
+    "includePlaster": true,
+    "includeBondBeams": true,
+    "areaWeights": [
+      {
+        "name": "cielo-raso",
+        "surfaces": [
+          "internal-tributary"
+        ],
+        "weightPerArea": 0.0980665
+      },
+      {
+        "name": "acabados",
+        "surfaces": [
+          "internal-tributary",
+          "lintel-plan",
+          "solera-plan"
+        ],
+        "weightPerArea": 0.980665
+      }
+    ]
+  },
+  "seismic": {
+    "edition": "2026",
+    "level": "moderate",
+    "zoneFactor": 0.45,
+    "useFactor": 1,
+    "soilFactor": 1.2,
+    "amplificationFactor": 2.119,
+    "reductionFactor": 6,
+    "irregularityHeightFactor": 1,
+    "irregularityPlanFactor": 1,
+    "caseNames": {
+      "x": "SX",
+      "y": "SY"
+    },
+    "torsion": {
+      "rigidity": {
+        "endCondition": "cantilever"
+      },
+      "accidental": {
+        "enabled": false,
+        "ratio": 0.05
+      }
+    }
+  },
+  "modeling": {
+    "rigidArmMode": "stiffness",
+    "wallSections": {
+      "inPlaneShearArea": "gross",
+      "additional": {
+        "outOfPlaneShearArea": "residual",
+        "torsion": "residual",
+        "radiiOfGyration": false,
+        "elasticSectionModuli": false,
+        "plasticSectionModuli": false
+      }
+    }
+  },
+  "drawings": {
+    "sections": {
+      "enabled": false,
+      "presentation": "plan",
+      "sheet": {
+        "originX": {
+          "x": 0,
+          "y": -30
+        },
+        "originY": {
+          "x": 40,
+          "y": -30
+        },
+        "columns": 3,
+        "cellWidth": 10,
+        "cellHeight": 9,
+        "textHeight": 0.16,
+        "decimals": 4,
+        "centroidAxes": true,
+        "showOutOfPlaneShearArea": false
+      },
+      "x": {
+        "layer": {
+          "name": "SECCIONESX",
+          "color": "lime"
+        },
+        "offsetX": 0,
+        "offsetY": -25
+      },
+      "y": {
+        "layer": {
+          "name": "SECCIONESY",
+          "color": "cyan"
+        },
+        "offsetX": 20,
+        "offsetY": -25
+      }
+    },
+    "tributary": {
+      "enabled": false,
+      "options": {
+        "position": {
+          "offsetX": 20,
+          "offsetY": 0
+        },
+        "plan": {
+          "enabled": true,
+          "layers": [
+            {
+              "name": "MX"
+            },
+            {
+              "name": "MY"
+            },
+            {
+              "name": "DINTEL"
+            },
+            {
+              "name": "COLUMNA"
+            }
+          ],
+          "layer": {
+            "name": "ALBA_PLANTA_TRIBUTARIA",
+            "color": 7
+          }
+        },
+        "boundary": {
+          "enabled": true,
+          "layer": {
+            "name": "ALBA_AREAS_TRIBUTARIAS",
+            "color": "red"
+          }
+        },
+        "labels": {
+          "enabled": true,
+          "decimals": 3,
+          "height": 0.1,
+          "unit": "m²",
+          "alignToLongestSide": true,
+          "showSupportTag": false,
+          "layer": {
+            "name": "ALBA_AREAS_TRIBUTARIAS_AREAS",
+            "color": "yellow"
+          }
+        },
+        "hatch": {
+          "enabled": true,
+          "angleDegrees": 0.785,
+          "pattern": "ANSI31",
+          "scale": 0.025,
+          "layer": {
+            "name": "HATCH"
+          },
+          "colors": [
+            {
+              "r": 230,
+              "g": 57,
+              "b": 70
+            },
+            {
+              "r": 46,
+              "g": 160,
+              "b": 67
+            },
+            {
+              "r": 65,
+              "g": 105,
+              "b": 225
+            },
+            {
+              "r": 255,
+              "g": 159,
+              "b": 28
+            },
+            {
+              "r": 155,
+              "g": 89,
+              "b": 182
+            },
+            {
+              "r": 0,
+              "g": 170,
+              "b": 180
+            },
+            {
+              "r": 220,
+              "g": 70,
+              "b": 140
+            },
+            {
+              "r": 170,
+              "g": 130,
+              "b": 40
+            },
+            {
+              "r": 100,
+              "g": 154,
+              "b": 255
+            },
+            {
+              "r": 110,
+              "g": 125,
+              "b": 145
+            }
+          ]
+        }
+      }
+    }
+  },
+  "etabs": {
+    "groups": false,
+    "results": {
+      "detailed": false
+    },
+    "grid": {
+      "name": "G1",
+      "automatic": "wall-axes"
+    },
+    "appearance": {
+      "displayUnits": {
+        "force": "tf",
+        "length": "m"
+      },
+      "colors": {
+        "walls": "#fed07c",
+        "lintels": "#00eeff",
+        "soleras": "#0040ff"
+      }
+    },
+    "reinforcement": {
+      "beamCover": 0.04,
+      "columnCover": 0.025,
+      "tieSpacing": 0.1
+    },
+    "names": {
+      "materials": {
+        "masonry": "ALBAÑILERIA",
+        "concrete": "Concreto fc 210"
+      },
+      "sections": {
+        "lintels": "VIGA-DINTEL",
+        "soleras": "VIGA-SOLERA"
+      }
+    }
+  },
+  "documents": {
+    "wallTransformation": {
+      "enabled": false,
+      "filePath": "C:\\Proyectos\\PROYECTO\\WORD\\seccion_transformada.docx",
+      "title": "Procedimiento de secciones transformadas",
+      "author": "Galindo Quispe Fernando",
+      "wallTags": [],
+      "decimals": 3,
+      "includeFigures": true,
+      "overwrite": true
+    },
+    "csiConfiguration": {
+      "enabled": false,
+      "outputDirectory": "C:\\Proyectos\\PROYECTO",
+      "tableKeys": [],
+      "maxRowsPerTable": 0,
+      "evidenceManifestPath": "",
+      "requireScreenshots": true
+    }
+  },
+  "connections": {
+    "etabs": {
+      "attachOnly": false,
+      "requestTimeoutMs": 120000
+    },
+    "sap2000": {
+      "attachOnly": false,
+      "requestTimeoutMs": 120000,
+      "startupTimeoutMs": 180000
+    }
+  }
+}

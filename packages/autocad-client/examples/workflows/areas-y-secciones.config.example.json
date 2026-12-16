@@ -1,0 +1,43 @@
+{
+  "drawingLengthUnit": "m",
+  "layers": {
+    "wallsX": {
+      "name": "MUROS_X"
+    },
+    "wallsY": {
+      "name": "MUROS_Y"
+    },
+    "columns": {
+      "name": "COLS"
+    },
+    "lintels": {
+      "name": "DINTELES"
+    },
+    "slabs": {
+      "name": "LOSAS"
+    }
+  },
+  "materials": {
+    "concreteElasticModulus": null,
+    "masonryElasticModulus": null
+  },
+  "slabBehavior": {
+    "type": "unidirectional",
+    "spanDirection": "x",
+    "thickness": null
+  },
+  "offsets": {
+    "tributary": {
+      "offsetX": 25,
+      "offsetY": 0
+    },
+    "sectionsX": {
+      "offsetX": 50,
+      "offsetY": 0
+    },
+    "sectionsY": {
+      "offsetX": 75,
+      "offsetY": 0
+    }
+  }
+}
