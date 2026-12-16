@@ -23,7 +23,7 @@
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+    "prepublishOnly": "node -e \"console.error('Publicar en npm requiere autorización del autor (LICENSE, cláusula 4).');process.exit(1)\""
   },
   "dependencies": {
     "@app-alba/peru-rne": "0.1.0"

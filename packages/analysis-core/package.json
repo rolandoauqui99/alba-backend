@@ -21,7 +21,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+    "prepublishOnly": "node -e \"console.error('Publicar en npm requiere autorización del autor (LICENSE, cláusula 4).');process.exit(1)\""
   },
   "dependencies": {
     "clipper-lib": "^6.4.2",

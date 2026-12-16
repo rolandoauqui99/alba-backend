@@ -25,7 +25,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+    "prepublishOnly": "node -e \"console.error('Publicar en npm requiere autorización del autor (LICENSE, cláusula 4).');process.exit(1)\""
   },
   "dependencies": {
     "@app-alba/reporting": "0.1.0",

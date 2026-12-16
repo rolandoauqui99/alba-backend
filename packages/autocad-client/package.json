@@ -50,7 +50,7 @@
     "compare:tributary-fixture": "npm run build && node scripts/compare-tributary-fixture.mjs",
     "typecheck:examples": "tsc -p tsconfig.examples.json",
     "pruebas": "npx tsx ./pruebas/app.ts",
-    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+    "prepublishOnly": "node -e \"console.error('Publicar en npm requiere autorización del autor (LICENSE, cláusula 4).');process.exit(1)\""
   },
   "engines": {
     "node": ">=22"

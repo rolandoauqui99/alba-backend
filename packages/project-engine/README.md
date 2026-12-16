@@ -5,7 +5,7 @@ etapas, el diseño de cada elemento, la memoria de cálculo y las exportaciones.
 Sirve para construir una interfaz propia sobre él, llamándolo desde código o por
 HTTP.
 
-Software propietario: ver [LICENSE](LICENSE).
+Uso y extensión libres sin fines comerciales, con atribución: ver [LICENSE](LICENSE).
 
 ## Formas de uso
 

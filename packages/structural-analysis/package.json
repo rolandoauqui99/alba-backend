@@ -34,7 +34,7 @@
     "test:integration": "npm run build && node --test tests/integration/*.test.mjs",
     "concrete:run": "node examples/concrete/ejecutar-concreto.ts",
     "typecheck:concrete": "tsc -p tsconfig.concrete.json",
-    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+    "prepublishOnly": "node -e \"console.error('Publicar en npm requiere autorización del autor (LICENSE, cláusula 4).');process.exit(1)\""
   },
   "engines": {
     "node": ">=22"

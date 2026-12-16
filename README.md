@@ -8,8 +8,10 @@ cálculo en Word y Excel, y dibujo en AutoCAD. Incluye el proyecto completo
 confinamiento, memoria de cálculo, exportaciones y una API HTTP para construir una
 interfaz propia.
 
-Software propietario. Su uso, copia, modificación o redistribución requieren
-la autorización escrita del autor. Ver [LICENSE](LICENSE).
+Licencia ALBA de uso y extensión no comercial: puede usarlo, construir su propia
+interfaz, modificarlo y extenderlo sin pedir permiso, sin fines comerciales,
+manteniendo la atribución y compartiendo los cambios al backend con la misma
+licencia. El uso comercial requiere autorización del autor. Ver [LICENSE](LICENSE).
 
 ## Requisitos
 
