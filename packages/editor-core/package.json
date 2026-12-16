@@ -1,0 +1,24 @@
+{
+  "name": "@app-alba/editor-core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\""
+  },
+  "dependencies": {
+    "@rolandoauqui99/geometry-ts": "1.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma"
+}

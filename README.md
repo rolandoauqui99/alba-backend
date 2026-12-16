@@ -3,7 +3,10 @@
 Bibliotecas de cálculo de ALBA, sin interfaz gráfica: geometría y metrado,
 modelo estructural, análisis con OpenSees, ETABS, SAP2000 y Robot,
 verificaciones E.030 y E.070, diseño de albañilería confinada, memoria de
-cálculo en Word y Excel, y dibujo en AutoCAD.
+cálculo en Word y Excel, y dibujo en AutoCAD. Incluye el proyecto completo
+(`project-engine`): diseño de losas, escaleras, alféizares, dinteles y
+confinamiento, memoria de cálculo, exportaciones y una API HTTP para construir una
+interfaz propia.
 
 Software propietario. Su uso, copia, modificación o redistribución requieren
 la autorización escrita del autor. Ver [LICENSE](LICENSE).
@@ -37,6 +40,8 @@ Consulte el README de cada paquete en `packages/`.
 | `reporting`, `report-word`, `report-excel`, `calculation-report` | Tablas, memoria de cálculo y exportaciones |
 | `autocad-client` | Lectura, dibujo y ploteo en AutoCAD |
 | `structural-analysis` | Coordinación de un proyecto completo |
+| `editor-core` | Geometría de dibujo compartida (sin interfaz) |
+| `project-engine` | Proyecto completo sin interfaz: documento, etapas, diseño de todos los elementos, memoria, exportaciones y API HTTP. Ver su [README](packages/project-engine/README.md) |
 
 Los componentes de terceros de `vendor/` y `node_modules` conservan sus propias
 licencias.

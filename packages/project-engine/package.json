@@ -1,0 +1,63 @@
+{
+  "name": "@app-alba/project-engine",
+  "version": "0.1.0",
+  "description": "Proyecto completo de ALBA sin interfaz: documento, etapas, diseño de losas, escaleras, alféizares, dinteles y confinamiento, memoria de cálculo y exportaciones.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rolando Auqui Arotoma",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "node -e \"console.error('Software propietario: publicación no autorizada.');process.exit(1)\"",
+    "serve": "node dist/serve.js"
+  },
+  "dependencies": {
+    "@app-alba/analysis-core": "0.1.0",
+    "@app-alba/autocad-client": "0.1.0",
+    "@app-alba/building-analysis": "0.1.0",
+    "@app-alba/calculation-report": "0.1.0",
+    "@app-alba/csi-engine": "0.1.0",
+    "@app-alba/editor-core": "0.1.0",
+    "@app-alba/engineering-units": "0.1.0",
+    "@app-alba/layers": "0.1.0",
+    "@app-alba/masonry-design-integration": "0.1.0",
+    "@app-alba/opensees-engine": "0.1.0",
+    "@app-alba/peru-rne": "0.1.0",
+    "@app-alba/report-excel": "0.1.0",
+    "@app-alba/report-word": "0.1.0",
+    "@app-alba/structural-analysis": "0.1.0",
+    "@app-alba/structural-core": "0.1.0",
+    "@construction-cost/sdk": "0.3.0-dev.0",
+    "@myriaddreamin/typst-ts-node-compiler": "0.7.0",
+    "@rolandoauqui99/masonry-design": "0.1.0",
+    "cad-ts": "0.3.2",
+    "csi-ts": "0.3.0-rc.1",
+    "revit-ts": "0.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "alba-server": "./dist/serve.js"
+  }
+}
