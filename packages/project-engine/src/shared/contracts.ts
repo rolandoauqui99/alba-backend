@@ -463,8 +463,6 @@ export interface AlbaDesktopApi {
   pickDirectory(current?: string): Promise<string | undefined>;
   /** Writes text files, UTF-8, into a folder the engineer picked; each by a plain name, none outside it. */
   writeTextFiles(request: { directory: string; files: readonly { name: string; content: string }[] }): Promise<FileActionResult<null>>;
-  /** A file of a work of the budget program, from where the one given is; undefined when cancelled. */
-  pickBudgetDatabase(current?: string): Promise<string | undefined>;
   saveProject(document: unknown, path?: string): Promise<FileActionResult<null>>;
   openProject(): Promise<FileActionResult<unknown>>;
   /** A project file known by its path, as from the recent list. */
@@ -530,12 +528,6 @@ export interface AlbaDesktopApi {
   exportToRevit(request: { model: import('./bim.js').BimModel; choice: import('./bim.js').RevitChoice }): Promise<{ ok: true; data: import('./bim.js').RevitExportResult } | { ok: false; message: string }>;
   /** The project open in Revit to an IFC file at the path given, for Navisworks. */
   exportRevitIfc(request: { path: string }): Promise<{ ok: true; data: { document: string; path: string } } | { ok: false; message: string }>;
-  /** The works of the budget program served at that address, to choose where the quantities go. */
-  budgetProjects(connection: import('./budget.js').BudgetConnection): Promise<{ ok: true; data: readonly import('./budget.js').BudgetProject[] } | { ok: false; message: string }>;
-  /** The budgets of a work of the program, with their partidas and the rules each has for ALBA's model of that code. */
-  budgetBooks(request: { connection: import('./budget.js').BudgetConnection; projectId: string; modelCode: string }): Promise<{ ok: true; data: readonly import('./budget.js').BudgetBook[] } | { ok: false; message: string }>;
-  /** The quantities of the model into a work of the budget program, as a new revision of ALBA's model there. */
-  exportToBudget(capture: import('./budget.js').BudgetCapture): Promise<{ ok: true; data: import('./budget.js').BudgetCaptureResult } | { ok: false; message: string }>;
   /** The foundation into a new SAFE, left open with the model unsaved. */
   exportToSafe(request: { model: import('./safe.js').SafeFoundationModel }): Promise<{ ok: true; data: import('./safe.js').SafeExportResult } | { ok: false; message: string }>;
   runTimeHistory(request: TimeHistoryRequest): Promise<{ ok: true; data: TimeHistoryResult } | { ok: false; message: string }>;
@@ -578,7 +570,6 @@ export const IPC_CHANNELS = {
   workflowProgress: 'workflow:progress',
   pickDirectory: 'file:pick-directory',
   writeTextFiles: 'file:write-text-files',
-  pickBudgetDatabase: 'budget:pick-database',
   saveProject: 'project:save',
   openProject: 'project:open',
   openProjectAt: 'project:open-at',
@@ -596,9 +587,6 @@ export const IPC_CHANNELS = {
   exportToRevit: 'revit:export',
   exportRevitIfc: 'revit:export-ifc',
   exportToSafe: 'safe:export',
-  budgetProjects: 'budget:projects',
-  budgetBooks: 'budget:books',
-  exportToBudget: 'budget:export',
   saveWorkbook: 'workbook:save',
   saveCalculationReport: 'report:save-calculation',
   saveCalculationReportIct: 'report:save-calculation-ict',
@@ -648,7 +636,7 @@ export const COMPUTE_CHANNELS = {
   getMasonryAnalysisSources: IPC_CHANNELS.masonrySources,
 } as const satisfies Partial<Record<keyof AlbaDesktopApi, string>>;
 
-/** What only the desktop backend reaches: AutoCAD, ETABS, SAP2000, SAFE, Revit and the budget program, on the engineer's computer. */
+/** What only the desktop backend reaches: AutoCAD, ETABS, SAP2000, SAFE and Revit, on the engineer's computer. */
 export const INTEGRATION_CHANNELS = {
   cadImportContext: IPC_CHANNELS.cadImportContext,
   cadConnectionState: IPC_CHANNELS.cadConnectionState,
@@ -665,9 +653,6 @@ export const INTEGRATION_CHANNELS = {
   exportToRevit: IPC_CHANNELS.exportToRevit,
   exportRevitIfc: IPC_CHANNELS.exportRevitIfc,
   exportToSafe: IPC_CHANNELS.exportToSafe,
-  budgetProjects: IPC_CHANNELS.budgetProjects,
-  budgetBooks: IPC_CHANNELS.budgetBooks,
-  exportToBudget: IPC_CHANNELS.exportToBudget,
 } as const satisfies Partial<Record<keyof AlbaDesktopApi, string>>;
 
 export const BACKEND_CHANNELS = { ...COMPUTE_CHANNELS, ...INTEGRATION_CHANNELS } as const;

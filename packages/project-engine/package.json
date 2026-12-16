@@ -43,7 +43,6 @@
     "@app-alba/report-word": "0.1.0",
     "@app-alba/structural-analysis": "0.1.0",
     "@app-alba/structural-core": "0.1.0",
-    "@construction-cost/sdk": "0.3.0-dev.0",
     "@myriaddreamin/typst-ts-node-compiler": "0.7.0",
     "@rolandoauqui99/masonry-design": "0.1.0",
     "cad-ts": "0.3.2",

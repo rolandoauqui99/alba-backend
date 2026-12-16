@@ -43,8 +43,7 @@
     "cad-ts": "file:vendor/cad-ts-0.3.2.tgz",
     "csi-ts": "file:vendor/csi-ts-0.3.0-rc.1.tgz",
     "opensees-ts": "file:vendor/opensees-ts-0.5.0.tgz",
-    "revit-ts": "file:vendor/revit-ts-0.10.0.tgz",
-    "@construction-cost/sdk": "file:vendor/construction-cost-sdk-0.3.0-dev.0.tgz"
+    "revit-ts": "file:vendor/revit-ts-0.10.0.tgz"
   },
   "optionalDependencies": {
     "opensees-ts-native-linux-x64": "file:vendor/opensees-ts-native-linux-x64-0.5.0.tgz",

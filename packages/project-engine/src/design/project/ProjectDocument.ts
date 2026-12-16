@@ -97,8 +97,6 @@ export interface ProjectSettings {
   masonryUnits?: readonly import('./masonryUnits.js').MasonryUnit[];
   /** The finishes of the building and where each is done; unset, none defined. */
   finishes?: import('../../shared/contracts.js').ProjectFinishes;
-  /** Where the quantities last went in the budget program: its service, the work's file and the work; unset, none yet. */
-  budgetExport?: { url: string; database: string; projectId?: string; budgetId?: string };
   /** The load patterns, as in SAP2000: the earthquake of each direction and its accidental torsion; unset, those it starts with. */
   loadPatterns?: readonly import('./analysisCases.js').LoadPattern[];
   /** The analysis cases of step 6, as in SAP2000; unset, each load pattern alone. */

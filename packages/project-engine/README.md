@@ -35,7 +35,7 @@ Los métodos (`BACKEND_CHANNELS`) y sus argumentos están en
   `diaphragmStiffness`, `runTimeHistory`, `runPushover`, `floorMotion`,
   `runMasonryDesign`, `runMasonryDesignBatch`, `importMasonryDemands`.
 - **Integraciones** (requieren el programa instalado; el servidor las desactiva):
-  AutoCAD, ETABS/SAP2000, Revit, SAFE y Construction Cost.
+  AutoCAD, ETABS/SAP2000, Revit y SAFE.
 
 ### 2. Desde Node/TypeScript
 
@@ -60,7 +60,7 @@ Los módulos de diseño se importan por su ruta, por ejemplo
 | `design/project/complementary` | Alféizares, parapetos y dinteles (verificación fuera del plano y arriostre) |
 | `design/project/confinement*`, `hoopGeometry`, `bondBeams` | Columnas y vigas de confinamiento: propuesta, diseño, detalle y planos |
 | `design/project/foundations` | Cimentaciones |
-| `design/project/metering`, `schedule` | Metrados, cantidades para presupuesto y planillas de acero |
+| `design/project/metering`, `schedule` | Metrados y planillas de acero |
 | `design/project/cadExport`, `bim`, `safe` | Planos para AutoCAD, modelo BIM para Revit y exportación a SAFE |
 | `design/workspace/calculationReport` | Memoria de cálculo: capítulos, secuencias de diseño y procedimientos |
 | `design/workspace/tables` | Tablas de resultados como datos (`prepare(...).data()`) |

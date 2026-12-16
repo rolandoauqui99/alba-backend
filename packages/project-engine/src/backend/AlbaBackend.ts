@@ -19,8 +19,6 @@ import { OpenSeesAnalysisRunner } from '../services/OpenSeesAnalysisRunner.js';
 import { PushoverService } from '../services/PushoverService.js';
 import { RevitExportService } from '../services/RevitExportService.js';
 import { SafeExportService } from '../services/SafeExportService.js';
-import { connectConstructionCost } from '../services/budget/ConstructionCostBudget.js';
-import { ConstructionCostHost } from '../services/budget/ConstructionCostHost.js';
 import type { RuntimePaths } from '../services/RuntimePaths.js';
 import { StructuralAnalysisService } from '../services/StructuralAnalysisService.js';
 import { StructuralModelService } from '../services/StructuralModelService.js';
@@ -107,7 +105,7 @@ export function createAlbaBackend({ paths, integrations }: AlbaBackendOptions): 
   let handlers: Partial<Handlers<BackendMethod>> = compute;
   if (csi) {
     const cad = new AutoCadConnectionService(), bridges = new BridgeMonitor(() => cad.state() === 'connected');
-    const geometry = new GeometryImportService(cad.importSession), revit = new RevitExportService(join(paths.userData, 'revit-families')), safe = new SafeExportService(paths, () => installations.executable('safe')), costs = new ConstructionCostHost();
+    const geometry = new GeometryImportService(cad.importSession), revit = new RevitExportService(join(paths.userData, 'revit-families')), safe = new SafeExportService(paths, () => installations.executable('safe'));
     const documentation = new DocumentationService(cad.session, structuralAnalysis);
     const desktop: Handlers<Exclude<BackendMethod, ComputeMethod>> = {
       cadConnectionState: async () => cad.state(),
@@ -134,12 +132,9 @@ export function createAlbaBackend({ paths, integrations }: AlbaBackendOptions): 
       exportToRevit: ([request], progress) => attempt(() => revit.export(request.model, request.choice, progress)),
       exportRevitIfc: ([request]) => attempt(() => revit.ifc(request.path)),
       exportToSafe: ([request], progress) => attempt(() => safe.export(request.model, progress)),
-      budgetProjects: ([connection]) => attempt(async () => (await connectConstructionCost(connection, costs)).projects()),
-      budgetBooks: ([{ connection, projectId, modelCode }]) => attempt(async () => (await connectConstructionCost(connection, costs)).books(projectId, modelCode)),
-      exportToBudget: ([{ connection, ...capture }]) => attempt(async () => (await connectConstructionCost(connection, costs)).capture(capture)),
     };
     handlers = { ...compute, ...desktop };
-    closeIntegrations = async () => { await cad.close(); csi.etabs.close(); csi.sap2000.close(); costs.stop(); };
+    closeIntegrations = async () => { await cad.close(); csi.etabs.close(); csi.sap2000.close(); };
   }
 
   return {

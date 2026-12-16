@@ -64,6 +64,21 @@ function patch(r, text) {
   // A path of the author's computer: from the environment instead.
   if (r === 'main/services/MathcadExportService.ts')
     text = text.replace(/export const DEFAULT_INGECALC = '[^']*';/, "export const DEFAULT_INGECALC = process.env.ALBA_INGECALC ?? 'ingecalc.exe';");
+  // Without Construction Cost: the budget program's export stays in the desktop application.
+  if (r === 'main/backend/AlbaBackend.ts')
+    text = text.replace(/import \{ connectConstructionCost \} from '[^']+';\n/, '').replace(/import \{ ConstructionCostHost \} from '[^']+';\n/, '')
+      .replace(', costs = new ConstructionCostHost();', ';').replace(' costs.stop();', '').replace(/\n\s*budgetProjects: \(\[connection\]\)[^\n]*\n\s*budgetBooks: [^\n]*\n\s*exportToBudget: [^\n]*/, '');
+  if (r === 'shared/contracts.ts')
+    text = text.replace(/\n\s*\/\*\* A file of a work of the budget program[^\n]*\n\s*pickBudgetDatabase[^\n]*/, '')
+      .replace(/\n\s*\/\*\* The works of the budget program[^\n]*\n\s*budgetProjects\([^\n]*\n\s*\/\*\* The budgets of a work[^\n]*\n\s*budgetBooks\([^\n]*\n\s*\/\*\* The quantities of the model into a work[^\n]*\n\s*exportToBudget\([^\n]*/, '')
+      .replace(/\n\s*pickBudgetDatabase: 'budget:pick-database',/, '')
+      .replace(/\n\s*budgetProjects: 'budget:projects',\n\s*budgetBooks: 'budget:books',\n\s*exportToBudget: 'budget:export',/, '')
+      .replace(/\n\s*budgetProjects: IPC_CHANNELS\.budgetProjects,\n\s*budgetBooks: IPC_CHANNELS\.budgetBooks,\n\s*exportToBudget: IPC_CHANNELS\.exportToBudget,/, '')
+      .replace('SAFE, Revit and the budget program, on', 'SAFE and Revit, on');
+  if (r === 'renderer/src/project/ProjectDocument.ts')
+    text = text.replace(/\n\s*\/\*\* Where the quantities last went in the budget program[^\n]*\n\s*budgetExport\?:[^\n]*/, '');
+  if (r === 'renderer/src/project/workspaceStore.ts')
+    text = text.replace(" | 'export-budget'", '').replace("'export-budget' | ", '');
   // Scene data types of the 3D editor: only the types, from a local copy.
   text = text.replace(/import\s+type\s*(\{[^}]*\})\s*from\s*'@app-alba\/editor-3d';/g, (_, names) => {
     let spec = path.relative(path.dirname(path.join(srcRoot, r)), path.join(srcRoot, SCENE_TYPES)).replaceAll('\\', '/').replace(/\.ts$/, '');
@@ -127,6 +142,7 @@ for (const f of files) {
   const t = read(f), reasons = [], rels = [];
   if (f.endsWith('.tsx') && /<\/[A-Za-z]|\/>/.test(t)) reasons.push('jsx');
   if (BROWSER.test(t)) reasons.push('browser');
+  if (/^(main\/services\/budget\/|shared\/budget\.ts$|renderer\/src\/project\/metering\/budget(Quantities|Rules)\.ts$)/.test(rel(f))) reasons.push('construction-cost');
   if (/^renderer\/src\/(features\/calculator\/numericTarget|features\/theme\/applyTheme|workspace\/outcomeSounds|workspace\/recording\/canvasRecording|platform\/web\/ServerConnection|platform\/desktopPlatform)\.ts$/.test(rel(f))) reasons.push('browser-api');
   for (const m of t.matchAll(SPEC)) { const s = m[3];
     if (s.startsWith('.')) { const r = resolveSpec(f, s); if (r) rels.push(r); else if (!/\.(json|txt|typ|svg|css)$/.test(s)) reasons.push('unresolved ' + s); }
